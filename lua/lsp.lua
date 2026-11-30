@@ -65,6 +65,16 @@ local function config_rust_analyzer()
 end
 
 
+local function config_zls()
+	vim.lsp.config['zls'] = {
+		cmd = { 'zls' },
+		filetypes = { 'zig', 'zir' },
+		root_markers = { 'zls.json', 'build.zig', '.git' },
+		workspace_required = false,
+	}
+end
+
+
 local function config_lspkind()
 	local my_kind = {
 		Text = 'abc',
@@ -165,6 +175,7 @@ local function config_lang_servers()
 	config_clangd()
 	config_gopls()
 	config_pylsp()
+	config_zls()
 end
 
 
